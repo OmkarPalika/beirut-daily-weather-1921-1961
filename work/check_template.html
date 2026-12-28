@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Read 100 old weather numbers</title>
+<style>
+:root{color-scheme:light;--ink:#1d2430;--soft:#5b6472;--line:#cfd5dc;--blue:#1f4f82;--red:#be1e1e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#eef1f4;color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font:600 30px/1.2 Georgia,serif;margin:0 0 14px}p{margin:0 0 14px}ul{margin:0 0 20px;padding-left:22px}li{margin:6px 0}
+button{font:inherit;min-height:46px;padding:9px 18px;border:1px solid #8d97a3;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+.top{display:flex;justify-content:space-between;color:var(--soft);margin-bottom:8px}
+progress{width:100%;height:8px;accent-color:var(--blue);margin-bottom:18px;display:block}
+#pic{display:block;width:100%;height:clamp(190px,42vw,290px);object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+label{display:block;margin:18px 0 6px;font-weight:600}
+#v{width:100%;font:600 30px/1.2 ui-monospace,Consolas,monospace;padding:10px 14px;border:1px solid #8d97a3;border-radius:6px;background:#fff;color:var(--ink)}
+#err{color:var(--red);min-height:26px;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:0 0 20px}
+.grid button{min-height:44px;padding:4px 8px;font-size:15px;text-align:left;white-space:nowrap}.grid small{color:var(--soft);margin-right:6px}
+.grid .none{border-color:var(--red);color:var(--red)}
+textarea{width:100%;height:120px;font:14px/1.4 ui-monospace,Consolas,monospace;margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:6px}
+</style></head><body><main>
+<section id="intro"><h1>Read 100 old weather numbers</h1>
+<p>A computer read about 290,000 printed numbers from Beirut weather bulletins, 1921 to 1961. You are checking how often it was right.</p>
+<ul><li>Type the number between the two red arrows, exactly as printed.</li><li>Keep the decimal point. If it is faint or missing but there is a clear gap, type the point.</li><li>Ignore numbers above and below, and any lines.</li><li>If you cannot tell, choose "Can't read it". Don't guess.</li></ul>
+<p>The computer's answers are not in this page. Your answers are saved in this browser, so you can stop and come back.</p>
+<button class="go" id="start">Start reading</button></section>
+<section id="read" hidden><div class="top"><span id="count"></span><span id="left"></span></div><progress id="bar" max="100" value="0" aria-label="Numbers answered"></progress>
+<img id="pic" alt="Scanned number to read, marked by two red arrows">
+<form id="f" autocomplete="off"><label for="v">Number between the arrows</label><input id="v" inputmode="decimal" autocomplete="off" aria-describedby="err"><p id="err" role="alert"></p>
+<div class="row"><button class="go">Next</button><button type="button" id="skip">Can't read it</button><button type="button" id="back">Back</button><button type="button" id="all">See all answers</button></div></form></section>
+<section id="end" hidden><h1 id="eh"></h1><p id="em"></p><div class="row"><button class="go" id="copy">Copy my answers</button><button id="cont"></button></div>
+<textarea id="out" readonly aria-label="Your answers"></textarea><p>Choose any number to look at it again.</p><div class="grid" id="grid"></div></section>
+</main><script>
+const IM=__IMAGES__,ID="__ID__",N=IM.length,KEY="beirut-check-"+ID,$=i=>document.getElementById(i);
+let A=Array(N).fill(null),i=0,review=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===N)A=s}catch(e){}
+const done=()=>A.filter(x=>x!==null).length,save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+function show(s){for(const x of["intro","read","end"])$(x).hidden=x!==s;scrollTo(0,0)}
+function open_(n){i=n;show("read");$("pic").src=IM[i];$("v").value=A[i]&&A[i]!=="?"?A[i]:"";$("err").textContent="";$("count").textContent=`Number ${i+1} of ${N}`;$("left").textContent=`${N-done()} left`;$("bar").value=done();$("back").disabled=i===0;$("v").focus()}
+function next(){save();const m=A.indexOf(null);if(review||m<0)return end();let n=i+1;while(n<N&&A[n]!==null)n++;open_(n<N?n:m)}
+function end(){review=false;const d=done(),u=A.filter(x=>x==="?").length;show("end");$("eh").textContent=d===N?"All 100 done":`${d} of ${N} done`;
+$("em").textContent=d===N?`Thank you. Copy your answers and send them back to be scored.${u?` You marked ${u} as unreadable.`:""}`:"Your answers so far are below. Carry on whenever you like.";
+$("cont").textContent=d===N?"Check from the start":"Carry on";$("copy").textContent="Copy my answers";
+$("out").value=`beirut-check ${ID}\n`+A.map((x,n)=>`${n+1}=${x??""}`).join(" ");
+$("grid").replaceChildren(...A.map((x,n)=>{const b=document.createElement("button"),s=document.createElement("small");s.textContent=n+1;b.append(s,x===null?"empty":x==="?"?"can't read":x);if(x===null)b.className="none";b.onclick=()=>{review=true;open_(n)};return b}))}
+$("start").textContent=done()?(done()===N?"See my answers":`Carry on (${done()} done)`):"Start reading";
+$("start").onclick=()=>done()===N?end():open_(A.indexOf(null));
+$("f").onsubmit=e=>{e.preventDefault();const t=$("v").value.trim().replace(",",".").replace(/\s+/g,"");if(!/^\d+(\.\d+)?$/.test(t)){$("err").textContent=t?"Use digits and one decimal point only.":"Type the number, or choose \"Can't read it\".";$("v").focus();return}A[i]=t;next()};
+$("skip").onclick=()=>{A[i]="?";next()};$("back").onclick=()=>open_(Math.max(0,i-1));$("all").onclick=end;
+$("cont").onclick=()=>open_(done()===N?0:A.indexOf(null));
+$("copy").onclick=async()=>{$("out").select();let ok=false;try{await navigator.clipboard.writeText($("out").value);ok=true}catch(e){ok=document.execCommand("copy")}$("copy").textContent=ok?"Copied":"Select the text below and copy it"};
+</script></body></html>
