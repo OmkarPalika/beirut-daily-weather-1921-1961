@@ -1,0 +1,10 @@
+{
+  "title": "Beirut daily weather, August 1921 to December 1961",
+  "upload_type": "dataset",
+  "description": "<p>Daily weather values from the printed monthly bulletins of the Observatory, American University of Beirut: temperature, rain, pressure, humidity, vapour pressure, sunshine and wind. 460 months, 25 measures, one CSV table, read automatically from Internet Archive scans of NOAA Central Library copies.</p><p>Accuracy on random samples of accepted numbers: 477 of 478 right on a key read by Claude, and 100 of 100 agreed with a person's blind reading. Values are as printed, and uncertain ones are marked. See README.md for units, known problems and missing months. The observatory, NOAA and the Internet Archive did not make, check or endorse this table.</p>",
+  "creators": [{"name": "Palika, Omkar"}],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["Beirut", "Lebanon", "daily weather", "climate data", "data rescue", "historical observations"],
+  "related_identifiers": [{"identifier": "https://archive.org/details/pub_monthly-bulletin-meteorological-section", "relation": "isDerivedFrom", "resource_type": "publication"}]
+}
