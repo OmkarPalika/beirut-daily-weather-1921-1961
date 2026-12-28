@@ -1,5 +1,7 @@
 # Beirut daily weather, August 1921 to December 1961
 
+DOI: [10.5281/zenodo.25721790](https://doi.org/10.5281/zenodo.25721790) (always the newest version)
+
 Read automatically from Internet Archive scans of the monthly bulletins of the Observatory, American University of Beirut (NOAA Central Library copies). 460 months, 25 measures, 308,656 lines. Made 28 December 2026 by Omkar Palika with Claude.
 
 No public daily copy of this full series was found before publishing (see below). That is not a claim to be the first.
@@ -47,7 +49,7 @@ After scoring, one month was relabelled from November to December 1922 and its 3
 - The archive item labelled 1922-11 is really December 1922. January and February 1946 are misprinted "1945"; the second pages of July 1948 and July 1957 are misprinted "JUNE".
 - Wind was measured about 35 m up on the college clock tower, so it is higher than near the ground.
 - Monthly averages of (max+min)/2 were compared with the Beirut series already in GHCN-monthly (LEXLT566783). For 293 months before 1951, 245 agree within 0.1 degree and 282 within 0.5. From 1951 they differ by about 1 to 2.5 degrees in summer; the reason is not established.
-- July 1926: GHCN-monthly gives 31.0 degrees. The bulletin prints an average maximum of 30.7 and minimum of 23.3, so about 27.0. GHCN looks wrong there; not yet reported to anyone.
+- July 1926: GHCN-monthly's unadjusted file gives 31.0 degrees. NOAA's own quality check already flags that value, and the adjusted file leaves the month missing. The bulletin prints an average maximum of 30.7 and minimum of 23.3, so about 27.0, which could fill the gap.
 
 ## Do these daily values already exist? (checked 28 December 2026)
 No public daily copy of the full series was found. That is not proof that none exists.
@@ -68,6 +70,8 @@ No public daily copy of the full series was found. That is not proof that none e
 ## Credits and licence
 Observations: the Observatory, American University of Beirut. Printed copies: NOAA Central Library. Scans: [Internet Archive](https://archive.org/details/pub_monthly-bulletin-meteorological-section). None of them made, checked or endorses this table.
 
-The table, notes and scripts are under [CC BY 4.0](LICENSE). Please credit "Omkar Palika, Beirut daily weather 1921 to 1961" and the observatory.
+The table, notes and scripts are under [CC BY 4.0](LICENSE). Please credit the observatory and cite:
+
+> Palika, O. (2026). *Beirut daily weather, August 1921 to December 1961* (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25721791
 
 Found a wrong number? Open an issue with the date and measure.
